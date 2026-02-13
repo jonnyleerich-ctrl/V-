@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(135deg,#ffd6e7,#ffeaf4);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  /* Card */
+  .card {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    text-align: center;
+    max-width: 420px;
+    width: 90%;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1, h2 {
+    color: #ff4d88;
+  }
+
+  input {
+    padding: 12px;
+    width: 85%;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    margin-bottom: 15px;
+    font-size: 16px;
+  }
+
+  button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    margin: 5px;
+    transition: 0.3s;
+  }
+
+  button:hover {
+    transform: scale(1.08);
+  }
+
+  .yes { background:#28a745; color:white; }
+  .no { background:#dc3545; color:white; }
+  .continue, .final { background:#ff4d88; color:white; }
+
+  /* Teddy */
+  .teddy {
+    width: 120px;
+    margin: 10px auto;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Floating roses */
+  .rose {
+    position: absolute;
+    font-size: 24px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    from {
+      transform: translateY(-100px);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(110vh);
+      opacity: 0;
+    }
+  }
+
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* Heart beat */
+  .heart {
+    font-size: 70px;
+    animation: beat 1s infinite;
+  }
+
+  @keyframes beat {
+    0%{transform:scale(1);}
+    50%{transform:scale(1.3);}
+    100%{transform:scale(1);}
+  }
+
+  .message {
+    color:#ff4d88;
+    font-weight:bold;
+    margin-top:10px;
+  }
+
+  /* Mobile optimization */
+  @media (max-width:500px) {
+    .card {
+      padding:20px;
+    }
+
+    h1 { font-size:22px; }
+    h2 { font-size:20px; }
+
+    .teddy { width:90px; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Floating Roses Generator -->
+<script>
+  for(let i=0;i<15;i++){
+    const rose=document.createElement("div");
+    rose.className="rose";
+    rose.innerHTML="🌹";
+    rose.style.left=Math.random()*100+"vw";
+    rose.style.animationDuration=(5+Math.random()*5)+"s";
+    rose.style.fontSize=(20+Math.random()*20)+"px";
+    document.body.appendChild(rose);
+  }
+</script>
+
+<div class="card">
+
+  <!-- NAME -->
+  <div id="stage-name">
+    <h1>Valentine Page 💌</h1>
+
+    <img class="teddy" src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+
+    <input id="nameInput" type="text" placeholder="Enter her name…">
+    <br>
+    <button class="continue" onclick="submitName()">Continue ❤️</button>
+  </div>
+
+  <!-- QUESTION -->
+  <div id="stage-question" style="display:none;">
+    <img class="teddy" src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+
+    <h2 id="questionText"></h2>
+
+    <button class="yes" onclick="sayYes()">Yes 💚</button>
+    <button class="no" onclick="sayNo()">No 💔</button>
+
+    <p id="noMessage" class="message"></p>
+  </div>
+
+  <!-- YES -->
+  <div id="stage-yes" style="display:none;">
+    <div class="heart">❤️</div>
+    <h2>Yayyy 💖</h2>
+
+    <button class="final" onclick="showFinal()">
+      Final Message 💌
+    </button>
+  </div>
+
+  <!-- FINAL -->
+  <div id="stage-final" style="display:none;">
+    <h2>For You 💖</h2>
+
+    <p>
+      Whenever I close my eyes, I see you…  
+      Your smile lights my world,  
+      and your eyes make my darkest days brighter. ❤️
+    </p>
+
+    <img class="teddy" src="https://cdn-icons-png.flaticon.com/512/616/616408.png">
+  </div>
+
+</div>
+
+<script>
+let noClicks=0;
+let submittedName="";
+
+const noMessages=[
+"Think again… 🥺",
+"Are you really sure? 💔",
+"I really like you…",
+"Please don’t say no 😢",
+"You mean a lot to me 💖",
+"One more chance? 🌹",
+"You’re the only girl I’ve ever loved 💞"
+];
+
+function submitName(){
+  const name=document.getElementById("nameInput").value.trim();
+  if(name!==""){
+    submittedName=name;
+    document.getElementById("stage-name").style.display="none";
+    document.getElementById("stage-question").style.display="block";
+    document.getElementById("questionText").innerText=
+      `${submittedName}, will you be my Valentine? 💖`;
+  }
+}
+
+function sayYes(){
+  document.getElementById("stage-question").style.display="none";
+  document.getElementById("stage-yes").style.display="block";
+}
+
+function showFinal(){
+  document.getElementById("stage-yes").style.display="none";
+  document.getElementById("stage-final").style.display="block";
+}
+
+function sayNo(){
+  noClicks++;
+  const msg=noMessages[Math.min(noClicks-1,noMessages.length-1)];
+  document.getElementById("noMessage").innerText=msg;
+}
+</script>
+
+</body>
+</html>
